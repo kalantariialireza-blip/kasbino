@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KASBINO | ورود و ثبت‌نام</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f5f2eb;font-family:Tahoma,Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+button,input{font:inherit}
+button{cursor:pointer}
+.page{width:100%;max-width:980px;display:grid;grid-template-columns:1fr 1fr;background:#111c2e;border:1px solid #29364a;border-radius:24px;overflow:hidden;box-shadow:0 25px 80px #0008}
+.hero{padding:48px 35px;background:linear-gradient(145deg,#172941,#0c1423);display:flex;flex-direction:column;justify-content:center}
+.logo{font-size:27px;font-weight:bold;letter-spacing:3px;color:#e4c47d}
+.logo span{color:white}
+.hero h1{font-size:34px;line-height:1.6;color:#f0d69d;margin:30px 0 10px}
+.hero p{color:#bac6d5;line-height:2}
+.features{margin-top:25px;line-height:3;color:#e2d3ad}
+.form-area{padding:38px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.lang{background:#202e43;border:1px solid #45536a;color:white;border-radius:9px;padding:9px 13px}
+h2{font-size:25px;margin:0 0 8px}
+.sub{color:#9eacbf;font-size:13px;line-height:1.8;margin-bottom:22px}
+.tabs{display:flex;background:#1a293e;padding:5px;border-radius:11px;margin-bottom:22px}
+.tabs button{width:50%;border:0;background:transparent;color:#c1cad7;padding:12px;border-radius:8px}
+.tabs button.active{background:#d7b66f;color:#142033;font-weight:bold}
+.roles{display:flex;gap:10px;margin-bottom:20px}
+.role{flex:1;padding:13px 5px;border:1px solid #40516a;border-radius:10px;background:#152238;color:white}
+.role.active{border:1px solid #d8b96e;background:#29354a;color:#f4d68f}
+label{display:block;color:#d6deea;font-size:13px;margin:15px 0 8px}
+input{width:100%;padding:14px;border:1px solid #35465f;border-radius:10px;background:#0d1727;color:white;outline:none}
+input:focus{border-color:#d7b66f}
+.submit{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#c6a35b,#efd28e);color:#152033;font-weight:bold;margin-top:22px}
+.link{border:0;background:none;color:#e5c77f;margin-top:14px;padding:5px}
+.note{font-size:11px;line-height:1.9;color:#8e9db1;margin-top:20px}
+.hidden{display:none}
+#message{font-size:12px;color:#f0d18b;line-height:1.8;margin-top:12px}
+@media(max-width:700px){.page{grid-template-columns:1fr}.hero{padding:25px}.hero h1{font-size:25px;margin:12px 0}.features{display:none}.form-area{padding:25px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="hero">
+<div class="logo">KASBINO<span>.</span></div>
+<h1 id="heroTitle">به بازار جهانی خوش آمدید</h1>
+<p id="heroText">خرید و فروش کالا و خدمات در یک بازارگاه بین‌المللی.</p>
+<div class="features" id="features">✦ خرید از سراسر جهان<br>✦ معرفی محصولات و خدمات<br>✦ ارتباط خریداران و فروشندگان</div>
+</section>
+
+<section class="form-area">
+<div class="top">
+<div class="logo">KASBINO</div>
+<button class="lang" onclick="toggleLang()">EN / فارسی</button>
+</div>
+
+<h2 id="heading">ایجاد حساب کاربری</h2>
+<div class="sub" id="subheading">برای شروع به خانواده KASBINO بپیوندید.</div>
+
+<div class="tabs">
+<button id="registerTab" class="active" onclick="setMode('register')">ثبت‌نام</button>
+<button id="loginTab" onclick="setMode('login')">ورود</button>
+</div>
+
+<div id="roles">
+<label id="roleLabel">نوع حساب را انتخاب کنید</label>
+<div class="roles">
+<button class="role active" id="buyer" onclick="setRole('buyer')">🛍 خریدار</button>
+<button class="role" id="seller" onclick="setRole('seller')">🏪 فروشنده</button>
+</div>
+</div>
+
+<form id="authForm">
+<div id="nameField">
+<label id="nameLabel">نام و نام خانوادگی</label>
+<input id="name" type="text" autocomplete="name" placeholder="نام شما">
+</div>
+<label id="emailLabel">آدرس ایمیل</label>
+<input id="email" type="email" required autocomplete="email" placeholder="name@example.com">
+<label id="passwordLabel">رمز عبور</label>
+<input id="password" type="password" required minlength="8" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر">
+<div id="forgot"><button class="link" type="button" onclick="demoMessage()">رمز عبور را فراموش کرده‌اید؟</button></div>
+<button class="submit" id="submit" type="submit">ایجاد حساب</button>
+<div id="message"></div>
+</form>
+
+<div class="note" id="note">با ادامه، موافقت می‌کنید که قوانین و شرایط استفاده از KASBINO را بپذیرید. این نسخه نمایشی است و هنوز به سامانه ثبت‌نام واقعی متصل نشده است.</div>
+</section>
+</div>
+
+<script>
+let mode='register',role='buyer',lang='fa';
+const $=id=>document.getElementById(id);
+
+function setMode(value){
+ mode=value;
+ $('registerTab').classList.toggle('active',mode==='register');
+ $('loginTab').classList.toggle('active',mode==='login');
+ $('nameField').classList.toggle('hidden',mode==='login');
+ $('roles').classList.toggle('hidden',mode==='login');
+ $('forgot').classList.toggle('hidden',mode==='register');
+ $('heading').textContent=mode==='register'?(lang==='fa'?'ایجاد حساب کاربری':'Create account'):(lang==='fa'?'ورود به حساب':'Welcome back');
+ $('submit').textContent=mode==='register'?(lang==='fa'?'ایجاد حساب':'Create account'):(lang==='fa'?'ورود':'Sign in');
+ $('subheading').textContent=mode==='register'?(lang==='fa'?'برای شروع به خانواده KASBINO بپیوندید.':'Join KASBINO and get started.'):(lang==='fa'?'اطلاعات حساب خود را وارد کنید.':'Enter your account details.');
+ $('password').autocomplete=mode==='login'?'current-password':'new-password';
+ $('message').textContent='';
+}
+function setRole(value){
+ role=value;
+ $('buyer').classList.toggle('active',role==='buyer');
+ $('seller').classList.toggle('active',role==='seller');
+}
+function toggleLang(){
+ lang=lang==='fa'?'en':'fa';
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+ $('heroTitle').textContent=lang==='fa'?'به بازار جهانی خوش آمدید':'Welcome to the global marketplace';
+ $('heroText').textContent=lang==='fa'?'خرید و فروش کالا و خدمات در یک بازارگاه بین‌المللی.':'Buy and sell products and services in one global marketplace.';
+ $('features').innerHTML=lang==='fa'?'✦ خرید از سراسر جهان<br>✦ معرفی محصولات و خدمات<br>✦ ارتباط خریداران و فروشندگان':'✦ Shop around the world<br>✦ List products and services<br>✦ Connect buyers and sellers';
+ $('roleLabel').textContent=lang==='fa'?'نوع حساب را انتخاب کنید':'Choose your account type';
+ $('buyer').textContent=lang==='fa'?'🛍 خریدار':'🛍 Buyer';
+ $('seller').textContent=lang==='fa'?'🏪 فروشنده':'🏪 Seller';
+ $('nameLabel').textContent=lang==='fa'?'نام و نام خانوادگی':'Full name';
+ $('emailLabel').textContent=lang==='fa'?'آدرس ایمیل':'Email address';
+ $('passwordLabel').textContent=lang==='fa'?'رمز عبور':'Password';
+ $('name').placeholder=lang==='fa'?'نام شما':'Your name';
+ $('forgot').querySelector('button').textContent=lang==='fa'?'رمز عبور را فراموش کرده‌اید؟':'Forgot password?';
+ $('note').textContent=lang==='fa'?'این نسخه نمایشی است و هنوز به سامانه ثبت‌نام واقعی متصل نشده است.':'This is a demo. Real account registration is not connected yet.';
+ setMode(mode);
+}
+function demoMessage(){
+ $('message').textContent=lang==='fa'?'بازیابی رمز عبور پس از اتصال سامانه فعال می‌شود.':'Password recovery will be enabled after backend connection.';
+}
+$('authForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ $('message').textContent=lang==='fa'?'ظاهر فرم آماده است؛ برای ثبت‌نام واقعی باید Supabase دوباره فعال و متصل شود.':'The form is ready visually. Supabase must be restored and connected for real registration.';
+});
+</script>
+</body>
+</html>
